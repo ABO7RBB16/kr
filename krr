@@ -1,0 +1,86 @@
+-- [[ Ultimate Server Immortality Script - Tournament Edition ]] --
+-- Created for: Abdullah (The Script Master)
+
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+local MainFrame = Instance.new("Frame", ScreenGui)
+local Title = Instance.new("TextLabel", MainFrame)
+local ToggleBtn = Instance.new("TextButton", MainFrame)
+local StatusLabel = Instance.new("TextLabel", MainFrame)
+
+-- تصميم الواجهة الاحترافي
+MainFrame.Size = UDim2.new(0, 250, 0, 120)
+MainFrame.Position = UDim2.new(0.5, -125, 0.4, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.BorderSizePixel = 2
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Text = "SERVER ETERNAL LIFE v3.0"
+Title.TextColor3 = Color3.fromRGB(0, 255, 150)
+Title.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+
+ToggleBtn.Size = UDim2.new(0.8, 0, 0.3, 0)
+ToggleBtn.Position = UDim2.new(0.1, 0, 0.35, 0)
+ToggleBtn.Text = "تنشيط وضع الخلود"
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+ToggleBtn.TextColor3 = Color3.new(1, 1, 1)
+
+StatusLabel.Size = UDim2.new(1, 0, 0, 25)
+StatusLabel.Position = UDim2.new(0, 0, 0.75, 0)
+StatusLabel.Text = "الحالة: خامل"
+StatusLabel.TextColor3 = Color3.new(0.6, 0.6, 0.6)
+StatusLabel.BackgroundTransparency = 1
+
+-- محرك الاستدامة (The Engine)
+local function InfiniteServerLife()
+    -- 1. تنظيف الذاكرة العشوائية (RAM Cleanup)
+    for _, obj in pairs(game:GetDescendants()) do
+        if obj:IsA("Sound") and not obj.IsPlaying then obj:Destroy() end
+        if obj:IsA("Trail") or obj:IsA("Beam") or obj:IsA("ParticleEmitter") then obj:Destroy() end
+        if obj:IsA("Explosion") or obj:Name == "Effect" or obj:Name == "Bullet" then obj:Destroy() end
+    end
+
+    -- 2. تجميد الفيزياء (Anti-Lag Physics)
+    for _, part in pairs(workspace:GetDescendants()) do
+        if part:IsA("BasePart") and not part.Anchored then
+            part.Velocity = Vector3.zero
+            part.RotVelocity = Vector3.zero
+            part.CanTouch = false -- تعطيل حسابات اللمس المرهقة للسيرفر
+            part.CollisionGroupId = 1 -- تقليل معالجة التصادم
+        end
+    end
+
+    -- 3. تصفير الحمولات (Network Throttling)
+    settings().Physics.PhysicsEnvironmentalThrottle = Enum.EnviromentalPhysicsThrottle.AlwaysThrottle
+    settings().Rendering.QualityLevel = 1
+    game.Lighting.GlobalShadows = false
+    
+    -- 4. محاكاة السيرفر الجديد (Fresh Instance Feel)
+    sethiddenproperty(game.Workspace, "StreamingEnabled", true)
+    sethiddenproperty(game.Workspace, "LevelOfDetail", Enum.ModelLevelOfDetail.Low)
+end
+
+-- تفعيل الحلقة التكرارية
+local active = false
+ToggleBtn.MouseButton1Click:Connect(function()
+    active = not active
+    if active then
+        ToggleBtn.Text = "إيقاف الوضع"
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+        StatusLabel.Text = "الحالة: جاري تنظيف وتثبيت السيرفر..."
+        StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+        
+        spawn(function()
+            while active do
+                InfiniteServerLife()
+                task.wait(15) -- تنظيف مكثف كل 15 ثانية لضمان الصمود
+            end
+        end)
+    else
+        ToggleBtn.Text = "تنشيط وضع الخلود"
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+        StatusLabel.Text = "الحالة: خامل"
+        StatusLabel.TextColor3 = Color3.new(0.6, 0.6, 0.6)
+    end
+end)
